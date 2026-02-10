@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>শুভ জন্মদিন রাই 🎉</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:"Segoe UI",sans-serif}
+
+body{
+  height:100vh;
+  background:radial-gradient(circle at top,#ffafbd,#ffc3a0);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  overflow:hidden;
+}
+
+/* BOOK */
+.book{
+  width:340px;
+  height:560px;
+  position:relative;
+  perspective:1800px;
+}
+
+/* PAGE */
+.page{
+  width:100%;
+  height:100%;
+  position:absolute;
+  top:0;
+  left:0;
+  background:#fff;
+  border-radius:16px;
+  box-shadow:0 20px 40px rgba(0,0,0,.3);
+  transform-origin:left center;
+  transition:transform 1.2s cubic-bezier(.25,.8,.25,1);
+}
+
+/* FRONT PAGE */
+.page.front{
+  z-index:2;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:20px;
+}
+
+.page.front h1{color:#ff4d6d}
+.page.front p{margin-top:10px;color:#666}
+
+/* BACK PAGE */
+.page.back{
+  background:#fff7ef;
+  padding:20px;
+  transform:rotateY(0deg);
+}
+
+/* TURN EFFECT */
+.book.open .front{
+  transform:rotateY(-180deg);
+}
+
+/* CAKE */
+.cake-wrap{
+  margin-top:20px;
+  margin-bottom:15px;
+}
+.cake{
+  width:220px;
+  height:120px;
+  background:#ffb703;
+  border-radius:14px;
+  position:relative;
+  box-shadow:inset 0 -12px #fb8500;
+}
+.cake::before{
+  content:"";
+  position:absolute;
+  top:-25px;
+  width:100%;
+  height:25px;
+  background:#ffd166;
+  border-radius:14px 14px 0 0;
+}
+
+/* CANDLES */
+.candles{
+  position:absolute;
+  top:-55px;
+  width:100%;
+  display:flex;
+  justify-content:space-evenly;
+  z-index:10;
+}
+.candle{
+  width:14px;
+  height:40px;
+  background:#fff;
+  border-radius:5px;
+  position:relative;
+}
+.flame{
+  width:12px;
+  height:18px;
+  position:absolute;
+  top:-18px;
+  left:1px;
+  background:radial-gradient(circle,#fff,#ff9f1c,#ff5400);
+  border-radius:50%;
+  animation:flicker .15s infinite;
+}
+.off{display:none}
+
+@keyframes flicker{
+  0%{transform:scale(1)}
+  50%{transform:scale(.8)}
+  100%{transform:scale(1)}
+}
+
+/* MESSAGE */
+.message{
+  font-size:14px;
+  line-height:1.6;
+  color:#444;
+}
+.signature{
+  margin-top:10px;
+  font-weight:bold;
+  color:#ff4d6d;
+  text-align:right;
+}
+
+/* FIREWORKS */
+canvas{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="fireworks"></canvas>
+
+<div class="book" onclick="openBook()">
+
+  <!-- FRONT PAGE -->
+  <div class="page front">
+    <h1>🎉 শুভ জন্মদিন রাই 🎉</h1>
+    <p>Tap to open the page 📖</p>
+  </div>
+
+  <!-- BACK PAGE -->
+  <div class="page back">
+
+    <div class="cake-wrap">
+      <div class="cake">
+        <div class="candles">
+          <div class="candle"><div class="flame"></div></div>
+          <div class="candle"><div class="flame"></div></div>
+          <div class="candle"><div class="flame"></div></div>
+          <div class="candle"><div class="flame"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="message">
+      শুভ জন্মদিন, আমার প্রিয় রাই!!!!!! 🎉🎉🥳🥳  
+      আজকের এই বিশেষ দিনে তোকে জানাই অনেক অনেক ভালোবাসা।❤️❤️  
+      স্কুলের সেই পুরনো দিনগুলো থেকে শুরু করে আজ পর্যন্ত তুই যেভাবে আমার পাশে আছিস, তার জন্য আমি সত্যিই কৃতজ্ঞ।  
+      তুই যেমন আমার সব আড্ডার আর দুষ্টুমির চিরকালের সঙ্গী, তেমনি তুমি আমার জীবনের সেই নির্ভরযোগ্য মানুষ যাকে আমি অন্ধের মতো বিশ্বাস করতে পারি।🫂❤️🫂❤️🫂❤️  
+
+      রাই, আমাদের এই 'তুই-তুমি' মেশানো বন্ধুত্বটা যেন সারা জীবন এভাবেই অটুট থাকে।🫂🫂🫂  
+      প্রার্থনা করি, তোর জীবনের প্রতিটি স্বপ্ন সত্যি হোক এবং তুমি অনেক বড় হও।  
+      আরেকবার, শুভ জন্মদিন রাই! 🎉💫🫂🥳❤️🎂
+    </div>
+
+    <div class="signature">— TUBAI ❤️</div>
+  </div>
+</div>
+
+<script>
+/* PAGE TURN */
+function openBook(){
+  document.querySelector(".book").classList.add("open");
+}
+
+/* FIREWORKS */
+const canvas=document.getElementById("fireworks");
+const ctx=canvas.getContext("2d");
+canvas.width=innerWidth;
+canvas.height=innerHeight;
+let particles=[];
+
+function firework(x,y){
+  for(let i=0;i<60;i++){
+    particles.push({
+      x,y,
+      vx:(Math.random()-0.5)*6,
+      vy:(Math.random()-0.5)*6,
+      life:100,
+      color:`hsl(${Math.random()*360},100%,60%)`
+    });
+  }
+}
+function animate(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  particles.forEach((p,i)=>{
+    p.x+=p.vx;
+    p.y+=p.vy;
+    p.vy+=0.05;
+    p.life--;
+    ctx.fillStyle=p.color;
+    ctx.fillRect(p.x,p.y,3,3);
+    if(p.life<=0) particles.splice(i,1);
+  });
+  requestAnimationFrame(animate);
+}
+animate();
+
+/* MIC BLOW */
+const flames=document.querySelectorAll(".flame");
+let blown=0;
+
+navigator.mediaDevices.getUserMedia({audio:true}).then(stream=>{
+  const audioCtx=new AudioContext();
+  const mic=audioCtx.createMediaStreamSource(stream);
+  const analyser=audioCtx.createAnalyser();
+  analyser.fftSize=256;
+  mic.connect(analyser);
+  const data=new Uint8Array(analyser.frequencyBinCount);
+
+  function detect(){
+    analyser.getByteFrequencyData(data);
+    let volume=data.reduce((a,b)=>a+b)/data.length;
+    if(volume>60 && blown<flames.length){
+      flames[blown].classList.add("off");
+      firework(Math.random()*canvas.width,Math.random()*canvas.height/2);
+      blown++;
+    }
+    requestAnimationFrame(detect);
+  }
+  detect();
+});
+</script>
+
+</body>
+</html>
